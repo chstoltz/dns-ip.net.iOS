@@ -1,0 +1,31 @@
+dns-ip.net is a free dynamic DNS service: your router or home server gets a fixed name even when its IP address changes. With the app you keep an eye on your hosts wherever you are and change settings in seconds.
+
+HOSTS
+• All hosts with their current IPv4 and IPv6 address at a glance, problems first
+• Create, pause and delete hosts, and change addresses by hand
+• History of all updates with result and sender
+• Derive IPv6 from the prefix another host reports
+• Report your iPhone's address as a host's IP with one tap
+
+NOTIFICATIONS
+• Push when a monitored host stops sending updates
+• Push for replies from support and, if you like, for new IP addresses
+• Widget for the Home Screen and Lock Screen
+
+SET UP YOUR ROUTER
+• Create update tokens so your password is not stored in the router
+• Ready-made update address to copy, also for the Fritz!Box
+
+ACCOUNT AND SECURITY
+• Log in by QR code or with username and password
+• Set up and manage two-factor login
+• Log out connected apps individually
+• App lock with Face ID, Touch ID or passcode
+• Delete your account right in the app
+
+SUPPORT
+• Write and answer tickets
+
+You need an account at dns-ip.net. Registration at www.dns-ip.net is free.
+
+The app contains no ads and no usage statistics. It only connects to www.dns-ip.net. Available in ten languages.

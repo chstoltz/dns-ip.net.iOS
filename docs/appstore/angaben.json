@@ -1,0 +1,14 @@
+{
+  "de-DE": {
+    "name": "dns-ip.net",
+    "subtitle": "Dein DynDNS für unterwegs",
+    "keywords": "DynDNS,Dynamic DNS,DDNS,IPv6,IPv4,Fritz!Box,Router,Heimserver,NAS,Hostname,IP-Adresse,DNS",
+    "promo": "Deine Hosts mit aktueller IP-Adresse, Verlauf und Push, wenn sich ein Router nicht mehr meldet. Kostenlos und ohne Werbung."
+  },
+  "en-US": {
+    "name": "dns-ip.net",
+    "subtitle": "Your dynamic DNS on the go",
+    "keywords": "DynDNS,DDNS,dynamic,DNS,IPv6,IPv4,router,home server,NAS,hostname,IP address,self-hosting",
+    "promo": "Your hosts with current IP address, history and push when a router stops reporting. Free and without ads."
+  }
+}

@@ -1,0 +1,8 @@
+dns-ip.net is the companion app of the free dynamic DNS service at https://www.dns-ip.net. It gives home routers and servers a fixed host name.
+
+Please log in under "Log in with password" with the user name and password given above. The QR code login is an alternative for users who are logged in on the website on another screen.
+
+Registration takes place on the website (free of charge, email confirmation). Nothing can be purchased in the app or on the website.
+Account deletion: Account > Delete account. Please do not delete the test account.
+"Report address now" on a host sends the public IP address of the device to the service on request of the user, so that the host name points to this device.
+Camera: only for scanning the login QR code.

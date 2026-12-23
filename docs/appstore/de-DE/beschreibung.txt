@@ -1,0 +1,31 @@
+dns-ip.net ist ein kostenloser Dynamic-DNS-Dienst: Dein Router oder dein Server zu Hause bekommt einen festen Namen, auch wenn sich die IP-Adresse ändert. Mit der App behältst du deine Hosts unterwegs im Blick und änderst Einstellungen in wenigen Sekunden.
+
+HOSTS
+• Alle Hosts mit aktueller IPv4- und IPv6-Adresse auf einen Blick, Probleme stehen oben
+• Hosts anlegen, pausieren, löschen und Adressen von Hand ändern
+• Verlauf aller Updates mit Ergebnis und Absender
+• IPv6 aus dem gemeldeten Präfix eines anderen Hosts ableiten
+• Adresse des iPhones mit einem Fingertipp als IP eines Hosts melden
+
+MITTEILUNGEN
+• Push, wenn ein überwachter Host kein Update mehr sendet
+• Push bei Antworten vom Support und auf Wunsch bei neuen IP-Adressen
+• Widget für Home-Bildschirm und Sperrbildschirm
+
+ROUTER EINRICHTEN
+• Update-Tokens erzeugen, damit dein Kennwort nicht im Router steht
+• Fertige Update-Adresse zum Kopieren, auch für die Fritz!Box
+
+KONTO UND SICHERHEIT
+• Anmelden per QR-Code oder mit Benutzername und Kennwort
+• Zwei-Faktor-Anmeldung einrichten und verwalten
+• Verbundene Apps einzeln abmelden
+• App-Sperre mit Face ID, Touch ID oder Code
+• Konto direkt in der App löschen
+
+SUPPORT
+• Tickets schreiben und beantworten
+
+Du brauchst ein Konto bei dns-ip.net. Die Registrierung auf www.dns-ip.net ist kostenlos.
+
+Die App enthält keine Werbung und keine Nutzungsstatistik. Sie verbindet sich nur mit www.dns-ip.net. Verfügbar in zehn Sprachen.
