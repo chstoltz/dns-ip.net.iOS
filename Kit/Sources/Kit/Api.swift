@@ -18,6 +18,7 @@ public struct Offline: LocalizedError {
 /// Antwort {"ok":true,"data":…,"message":…}
 public struct Answer: Sendable {
     public let message: String, data: JSON
+    public init(message: String, data: JSON) { self.message = message; self.data = data }
 }
 
 public struct Api: Sendable {

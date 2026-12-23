@@ -21,7 +21,7 @@ bilder)
     # Ohne Signatur hätte die App im Simulator keinen Schlüsselbund: hier ohne Zertifikat (Ad hoc) signieren lassen
     "${MAC[@]}" "cd ~/$DIR/src && xcodebuild -project DnsIp.xcodeproj -scheme DnsIp -derivedDataPath ~/$DIR/dd -configuration Debug -destination 'platform=iOS Simulator,id=$udid' CODE_SIGN_IDENTITY=- build > ~/$DIR/bau.log 2>&1 || { grep -E 'error:|BUILD ' ~/$DIR/bau.log | sort -u | head -40; exit 1; }"
     for l in $langs; do "${MAC[@]}" "cat > ~/$DIR/demo-$l.json" < "build/demo-$l.json"; "${MAC[@]}" "cat > ~/$DIR/chef-$l.json" < "build/chef-$l.json"; done
-    "${MAC[@]}" "UDID=$udid NAME=$name LANGS='$langs' DIR=~/$DIR bash ~/$DIR/src/tools/sim.sh"
+    "${MAC[@]}" "UDID=$udid NAME=$name LANGS='$langs' PAGES='${PAGES:-}' DIR=~/$DIR bash ~/$DIR/src/tools/sim.sh"
     "${MAC[@]}" "tar -c -C ~/$DIR/bilder ." | (mkdir -p build/bilder && tar -x -C build/bilder) ;;
 *) sed -n '3,4p' "$0" >&2; exit 2 ;;
 esac
