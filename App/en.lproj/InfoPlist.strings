@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "To scan the QR code you log in with.";
+"NSFaceIDUsageDescription" = "To unlock the app if you turn on the app lock.";

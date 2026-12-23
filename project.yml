@@ -1,0 +1,113 @@
+# Xcode-Projekt aus dieser Datei erzeugen: tools/projekt.sh (Ergebnis mit committen). Nie in Xcode von Hand ändern.
+name: DnsIp
+options:
+  bundleIdPrefix: net.dnsip
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: de
+
+packages:
+  Kit:
+    path: Kit
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Beide aus RELEASE, eingetragen von tools/projekt.sh
+    MARKETING_VERSION: "2026.12.1"
+    FULL_VERSION: "2026.12.1"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ZL473TCU8U
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  DnsIp:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: Shared
+        excludes: [lang]
+      - path: Shared/lang
+        type: folder
+        buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+    dependencies:
+      - package: Kit
+      - target: DnsIpWidget
+    entitlements:
+      path: App/DnsIp.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.associated-domains: ["applinks:www.dns-ip.net", "webcredentials:www.dns-ip.net"]
+        keychain-access-groups: [$(AppIdentifierPrefix)net.dnsip.app, $(AppIdentifierPrefix)net.dnsip.app.shared]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de, en, fr, nl, pl, it, es, da, sv, cs]
+        FullVersion: $(FULL_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: net.dnsip.app
+            CFBundleURLSchemes: [dnsip]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_NAME: DnsIp
+        PRODUCT_BUNDLE_IDENTIFIER: net.dnsip.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: dns-ip.net
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSCameraUsageDescription: "Zum Scannen des QR-Codes, mit dem du dich anmeldest."
+        INFOPLIST_KEY_NSFaceIDUsageDescription: "Zum Entsperren der App, wenn du die App-Sperre einschaltest."
+    scheme: {}
+
+  DnsIpWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - path: Shared
+        excludes: [lang]
+      - path: Shared/lang
+        type: folder
+        buildPhase: resources
+      - path: PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: WidgetAssets.xcassets
+    dependencies:
+      - package: Kit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: Widget/DnsIpWidget.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)net.dnsip.app.shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: dns-ip.net
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de, en, fr, nl, pl, it, es, da, sv, cs]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_NAME: DnsIpWidget
+        PRODUCT_BUNDLE_IDENTIFIER: net.dnsip.app.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

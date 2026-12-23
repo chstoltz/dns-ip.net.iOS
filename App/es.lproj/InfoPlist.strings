@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Para escanear el código QR con el que inicias sesión.";
+"NSFaceIDUsageDescription" = "Para desbloquear la aplicación si activas el bloqueo.";
