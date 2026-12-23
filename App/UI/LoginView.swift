@@ -86,7 +86,7 @@ struct LoginView: View {
             Button {
                 let (u, p, d) = (user.trimmingCharacters(in: .whitespaces), password, Repo.shared.device)
                 send { try await $0.post("app/signin", ["username": JSON(u), "password": JSON(p), "device": JSON(d), "platform": "ios"]) }
-            } label: { Label(t("Anmelden"), systemImage: "arrow.right.circle").fontWeight(.semibold) }
+            } label: { Label(t("Anmelden"), systemImage: "arrow.right.circle") }
             .disabled(user.isEmpty || password.isEmpty)
         }
         Section { Link(t("Noch kein Konto? Kostenlos registrieren"), destination: URL(string: "\(Api.server)/signup?lang=\(L10n.lang)")!) }

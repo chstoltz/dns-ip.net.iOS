@@ -15,7 +15,7 @@ extension Health {
 struct Muted: View {
     private let text: String
     init(_ text: String) { self.text = text }
-    var body: some View { Text(text).font(.subheadline).foregroundStyle(.secondary) }
+    var body: some View { Text(text).font(.subheadline).foregroundStyle(Color.secondary) }
 }
 
 struct Dot: View {

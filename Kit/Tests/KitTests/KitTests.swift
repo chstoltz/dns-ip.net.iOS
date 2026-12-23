@@ -32,6 +32,12 @@ final class KitTests: XCTestCase {
         XCTAssertEqual(DnsHost.sorted([host(), host(["name": "zz", "last_ip_update": "2026-12-01T00:00:00Z"])], now).first?.name, "zz")
     }
 
+    func testDerive() {
+        XCTAssertTrue(host().derive == Optional<JSON>.none)
+        XCTAssertTrue(host(["ipv6_derive": nil]).derive == Optional<JSON>.none)
+        XCTAssertEqual(host(["ipv6_derive": ["from_host": "a", "interface_id": "::1"]]).derive?["from_host"].str, "a")
+    }
+
     func testPluralsAndLanguages() throws {
         XCTAssertEqual(host(["last_ip_update": "2026-12-22T11:00:00Z"]).line(now), "Kein Update seit 2 Tagen")
         try use("pl")

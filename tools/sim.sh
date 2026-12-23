@@ -3,7 +3,8 @@
 set -eu
 app="$DIR/dd/Build/Products/Debug-iphonesimulator/DnsIp.app"
 xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1 || true
-xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState discharging --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+rm -rf "$DIR/bilder"
 xcrun simctl install "$UDID" "$app"
 for l in $LANGS; do
     mkdir -p "$DIR/bilder/$l"

@@ -16,7 +16,10 @@ public struct DnsHost: Identifiable, Equatable, Sendable {
     public var ipv4: String { json["ipv4"].str }
     public var ipv6: String { json["ipv6"].str }
     public var prefix: String { json["ipv6_prefix"].str }
-    public var derive: JSON? { json["ipv6_derive"].exists ? json["ipv6_derive"] : nil }
+    public var derive: JSON? {
+        let d = json["ipv6_derive"]
+        return d.exists ? .some(d) : Optional<JSON>.none                 // „nil“ allein wäre hier JSON.null
+    }
     public var wildcard: Bool { json["wildcard"].bool }
     public var mail: Bool { json["notify_mail"].bool }
     public var xmpp: Bool { json["notify_xmpp"].bool }
