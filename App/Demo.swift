@@ -20,7 +20,7 @@ enum Demo {
         let ui = Ui.shared
         switch page {
         case "host": ui.paths[.hosts] = [.host(1)]
-        case "history": ui.paths[.hosts] = [.history(1, "zuhause.dns-ip.net")]
+        case "history": ui.paths[.hosts] = [.history(1, json["GET hosts/1"]["data"]["name"].str)]
         case "new": ui.paths[.hosts] = [.hostNew]
         case "tickets": ui.tab = .tickets
         case "ticket": ui.tab = .tickets; ui.paths[.tickets] = [.ticket(1)]
