@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 MAC=(ssh -o BatchMode=yes -o ServerAliveInterval=20 "${DNSIP_MAC:-macswarm}")
 DIR=workspace/dnsip
 mkdir -p build
-git archive HEAD | "${MAC[@]}" "mkdir -p ~/$DIR/src && rm -rf ~/$DIR/src/* && tar -x -C ~/$DIR/src"
+git archive HEAD | "${MAC[@]}" "rm -rf ~/$DIR/src && mkdir -p ~/$DIR/src && tar -x -C ~/$DIR/src"
 bau() { "${MAC[@]}" "cd ~/$DIR/src && xcodebuild -project DnsIp.xcodeproj -scheme DnsIp -derivedDataPath ~/$DIR/dd $* CODE_SIGNING_ALLOWED=NO build > ~/$DIR/bau.log 2>&1 || { grep -E 'error:|BUILD ' ~/$DIR/bau.log | sort -u | head -40; exit 1; }"; }
 case "${1:-}" in
 release)
