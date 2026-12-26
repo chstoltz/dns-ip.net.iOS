@@ -9,7 +9,7 @@ jobs:
     runs-on: docker
     timeout-minutes: 60
     container:
-      image: swift:6.1
+      image: swift:6.4
       options: --memory 4500m --memory-swap 4500m
     defaults: { run: { shell: bash } }
     steps:
