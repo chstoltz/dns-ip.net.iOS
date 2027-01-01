@@ -1,13 +1,14 @@
 # iPhone-App zu Apple bringen. Startet nur von Hand (Forgejo → Actions → Apple → Workflow ausführen), nie bei einem Push.
 #   kennung     Kennungen, Berechtigungen, Profile und Testgruppe bei Apple prüfen und Fehlendes anlegen
 #   testflight  dazu: unsignierten Bau von GitHub holen (.github/workflows/ios.yml), signieren, zu TestFlight hochladen
+#   appstore    Texte, Kategorie, Altersfreigabe, Preis, Länder und neuesten Build als Entwurf eintragen; reicht nichts ein
 # Zertifikat und Schlüssel liegen nur hier als Secrets; GitHub sieht sie nicht. Was geschieht: .forgejo/ablauf.sh apple
 name: Apple
 on:
   workflow_dispatch:
     inputs:
       schritt:
-        description: kennung oder testflight
+        description: kennung, testflight oder appstore
         required: true
         default: testflight
 jobs:

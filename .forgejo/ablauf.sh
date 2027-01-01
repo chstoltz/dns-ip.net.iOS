@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ablauf im Forgejo-Runner: ablauf.sh pruefen | apple kennung|testflight (siehe .forgejo/workflows)
+# Ablauf im Forgejo-Runner: ablauf.sh pruefen | apple kennung|testflight|appstore (siehe .forgejo/workflows)
 . /w/ERPel.Werkzeuge/runner/werkzeug.sh
 cd "$(dirname "$0")/.."
 case $1 in
@@ -10,7 +10,7 @@ pruefen)
   ;;
 apple)
   # Von Hand gestartet (.forgejo/workflows/apple.yml): Konto prüfen oder den Bau von GitHub signieren und zu TestFlight bringen
-  [[ ${2:-} == kennung || ${2:-} == testflight ]] || { echo "Schritt muss kennung oder testflight heißen"; exit 1; }
+  [[ ${2:-} == kennung || ${2:-} == testflight || ${2:-} == appstore ]] || { echo "Schritt muss kennung, testflight oder appstore heißen"; exit 1; }
   schritt "Werkzeuge" pakete ca-certificates curl unzip zip openssl python3 python3-jwt python3-cryptography python3-requests
   # Zugänge aus den Secrets in einen Ordner, den nur dieser Lauf sieht; die Werkzeuge unter tools/ lesen sie von dort
   umask 077
@@ -29,6 +29,11 @@ apple)
   rm -f "$DNSIP_SIGNING"/roh.*
   schritt "Apple-Konto" python3 -I tools/apple.py
   [[ $2 == kennung ]] && exit 0
+  if [[ $2 == appstore ]]; then
+    # Texte, Kategorie, Altersfreigabe, Preis, Länder und den neuesten Build als Entwurf eintragen; eingereicht wird nichts
+    schritt "App-Store-Angaben" python3 -I tools/appstore.py
+    exit 0
+  fi
   schritt "rcodesign" bash -c '. /w/ERPel.Werkzeuge/runner/werkzeug.sh
     holen https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz \
       dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002 /tmp/rcodesign.tar.gz

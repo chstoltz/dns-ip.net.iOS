@@ -59,7 +59,7 @@ tools/texte.py                                   # fehlt eine Übersetzung?
 git push origin main && git push github main     # Forgejo (prüft) und GitHub
 gh workflow run ios.yml -R chstoltz/dns-ip.net.iOS --ref main      # baut unsigniert, legt DnsIp-unsigniert.zip an die Vorabversion ios-unsigniert
 # danach in Forgejo: Actions → Apple → Workflow ausführen, Schritt „testflight“ (signiert und lädt zu TestFlight hoch)
-python3 -I tools/appstore.py --bilder            # Texte und Bilder als Entwurf eintragen (braucht die Zugänge auf dem eigenen Rechner)
+# Schritt „appstore“: trägt Texte, Kategorie, Altersfreigabe, Preis, Länder und den neuesten Build als Entwurf ein (tools/appstore.py)
 ```
 
 Die Buildnummer vergibt GitHub (Nummer des Laufs + 10). `tools/mac.sh` baut weiterhin auf einem eigenen Mac, falls einer per SSH
