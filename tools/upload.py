@@ -44,7 +44,13 @@ class Asc:
         return {"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"}
 
     def call(self, method, path, body=None, **params):
-        r = requests.request(method, API + path, headers=self.headers(), json=body, params=params or None, timeout=60)
+        # Apple weist gültige Marken gelegentlich mit 401 ab: mit neuer Marke noch zweimal versuchen
+        for attempt in range(3):
+            r = requests.request(method, API + path, headers=self.headers(), json=body, params=params or None, timeout=60)
+            if r.status_code != 401:
+                break
+            self.until = 0.0
+            time.sleep(5 * (attempt + 1))
         if r.status_code >= 400:
             try:
                 errors = r.json().get("errors", [])
