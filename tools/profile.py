@@ -9,6 +9,7 @@ nutzt das Verteilungszertifikat distribution.cer von dort. Benötigt dieselben Z
 import base64
 import hashlib
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,14 +42,16 @@ def main():
     if cert is None:
         sys.exit("Das Verteilungszertifikat ist bei Apple nicht (mehr) bekannt.")
 
-    profile_name = f"{name} App Store"
+    # Ein vorhandenes Profil taugt nur, wenn es zu diesem Zertifikat gehört
     for p in asc.call("GET", f"/bundleIds/{bundle}/profiles", limit=50)["data"]:
-        if p["attributes"]["name"] == profile_name and p["attributes"]["profileState"] == "ACTIVE":
-            content = p["attributes"]["profileContent"]
+        a = p["attributes"]
+        if a["profileType"] == "IOS_APP_STORE" and a["profileState"] == "ACTIVE" \
+                and cert in {c["id"] for c in asc.call("GET", f"/profiles/{p['id']}/certificates")["data"]}:
+            content = a["profileContent"]
             break
     else:
         content = asc.call("POST", "/profiles", {"data": {"type": "profiles",
-            "attributes": {"name": profile_name, "profileType": "IOS_APP_STORE"},
+            "attributes": {"name": f"{name} App Store {time.strftime('%Y%m%d%H%M')}", "profileType": "IOS_APP_STORE"},
             "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle}},
                               "certificates": {"data": [{"type": "certificates", "id": cert}]}}}})["data"]["attributes"]["profileContent"]
         print("Profil angelegt.")

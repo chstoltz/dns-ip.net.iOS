@@ -1,0 +1,60 @@
+# iOS-App für das Gerät bauen, ohne Signatur. Startet nur von Hand (gh workflow run ios.yml); Pushes bauen nichts.
+# Das Repository ist öffentlich, die Rechner von GitHub kosten dafür nichts. Die Logik prüft der Forgejo-Runner bei jedem Push.
+# Der fertige Bau liegt als Datei an der Vorabversion „ios-unsigniert“; der Forgejo-Runner holt ihn dort, signiert ihn und
+# lädt ihn zu TestFlight hoch (.forgejo/workflows/apple.yml). Zertifikat und Schlüssel sieht GitHub nicht.
+name: iOS-Build
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  TZ: Europe/Berlin
+
+jobs:
+  app:
+    name: App (Gerät, unsigniert)
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          x=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$x" ] || x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          test -n "$x" || { echo "::error::Kein Xcode 26 oder 27 auf diesem Runner"; exit 1; }
+          sudo xcode-select -s "$x"
+          xcodebuild -version
+      - run: brew install xcodegen
+      - name: Bauen
+        env:
+          # Build 2 liegt seit dem 24.12.2026 bei Apple (noch auf dem gemieteten Mac gebaut); die Nummern hier beginnen darüber
+          BUILD: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          build=$((BUILD + 10))
+          tools/projekt.sh                      # Xcode-Projekt, Info.plist und Version aus project.yml und RELEASE
+          xcodebuild -project DnsIp.xcodeproj -scheme DnsIp -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$build" -quiet build
+          app=build/dd/Build/Products/Release-iphoneos/DnsIp.app
+          test -d "$app/PlugIns/DnsIpWidget.appex"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' -c 'Print :CFBundleVersion' -c 'Print :FullVersion' "$app/Info.plist"
+          ditto -c -k --keepParent "$app" DnsIp-unsigniert.zip
+      - name: Ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view ios-unsigniert >/dev/null 2>&1 || gh release create ios-unsigniert --prerelease --latest=false \
+            --title "iOS: unsignierter Bau" --notes "Zwischenstand für das Signieren, nicht installierbar. Die App für iPhone kommt über TestFlight."
+          gh release upload ios-unsigniert DnsIp-unsigniert.zip --clobber

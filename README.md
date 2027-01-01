@@ -50,18 +50,20 @@ Swift und SwiftUI, Daten über die [REST-API](https://www.dns-ip.net/apidocs) vo
 
 ### Bauen und veröffentlichen
 
-Entwickelt wird unter Linux. Nur das Übersetzen läuft auf einem Mac, der per SSH erreichbar ist (`DNSIP_MAC`). Schlüssel verlassen den
-eigenen Rechner nicht.
+Entwickelt wird unter Linux. Übersetzt wird bei GitHub (öffentliches Repository `chstoltz/dns-ip.net.iOS`, kostenlos), signiert und
+hochgeladen im Forgejo-Runner. Zertifikat und Schlüssel liegen nur dort als Secrets; GitHub sieht sie nicht.
 
 ```bash
 swift test --package-path Kit                    # Tests der Logik
 tools/texte.py                                   # fehlt eine Übersetzung?
-tools/projekt.sh                                 # Xcode-Projekt aus project.yml und RELEASE erzeugen
-tools/mac.sh release <Buildnummer>               # auf dem Mac übersetzen
-tools/release.sh build/DnsIp-unsigned.zip        # hier signieren
-python3 -I tools/upload.py                       # zu TestFlight hochladen
-python3 -I tools/appstore.py --bilder            # Texte und Bilder als Entwurf eintragen
+git push origin main && git push github main     # Forgejo (prüft) und GitHub
+gh workflow run ios.yml -R chstoltz/dns-ip.net.iOS --ref main      # baut unsigniert, legt DnsIp-unsigniert.zip an die Vorabversion ios-unsigniert
+# danach in Forgejo: Actions → Apple → Workflow ausführen, Schritt „testflight“ (signiert und lädt zu TestFlight hoch)
+python3 -I tools/appstore.py --bilder            # Texte und Bilder als Entwurf eintragen (braucht die Zugänge auf dem eigenen Rechner)
 ```
+
+Die Buildnummer vergibt GitHub (Nummer des Laufs + 10). `tools/mac.sh` baut weiterhin auf einem eigenen Mac, falls einer per SSH
+erreichbar ist (`DNSIP_MAC`); für Bildschirmfotos im Simulator ist das der einzige Weg.
 
 `tools/apple.py` legt vorher Kennungen, Berechtigungen und Testgruppe bei Apple an; die App selbst muss einmal in App Store Connect angelegt
 werden. Zur Prüfung reicht kein Skript etwas ein: Das bleibt ein bewusster Klick.

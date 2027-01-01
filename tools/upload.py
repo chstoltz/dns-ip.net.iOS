@@ -36,10 +36,11 @@ class Asc:
     def headers(self):
         now = time.time()
         if now > self.until:
+            # Ausstellzeit etwas zurück: Apple wies Marken ab, deren Uhrzeit vor der eigenen lag
             self.token = jwt.encode(
-                {"iss": self.issuer, "iat": int(now), "exp": int(now) + 1200, "aud": "appstoreconnect-v1"},
+                {"iss": self.issuer, "iat": int(now) - 30, "exp": int(now) + 1000, "aud": "appstoreconnect-v1"},
                 self.key, algorithm="ES256", headers={"kid": self.key_id, "typ": "JWT"})
-            self.until = now + 1000
+            self.until = now + 800
         return {"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"}
 
     def call(self, method, path, body=None, **params):
@@ -112,7 +113,7 @@ def main():
     print("Hochgeladen, Apple prüft …")
 
     last, shown = None, set()
-    for _ in range(120):
+    for _ in range(160):                                # bis zu 40 Minuten
         state = asc.call("GET", f"/buildUploads/{upload}")["data"]["attributes"].get("state") or {}
         if state.get("state") != last:
             last = state.get("state")
